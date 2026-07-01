@@ -1,0 +1,8 @@
+# TextEdit on macOS was used to remove the trailing newline that other editors automatically set
+# The program's parser should read the last character (C) even when the trailing newline is missing
+
+F + B => Z
+C + D => F
+A     => D
+=AEBC
+?ZC
