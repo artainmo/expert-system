@@ -21,9 +21,12 @@ if __name__ == "__main__":
             print("expert-system: Error: Unknown flag: %s. Use -v or -d." % sys.argv[1])
             exit(1)
     with open(sys.argv[1 if len(sys.argv) == 2 else 2], "r") as fd:
+        content = fd.read()
+        if not content.endswith("\n"):
+            content += "\n"
         knowledge_base = KnowledgeBase()
         print("\033[96mInput File:\033[0m")
-        for line in fd.readlines():
+        for line in content.splitlines(True):
             print(line, end="")
             if line[0] == '\n' or line[0] == '#':
                 pass
